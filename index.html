@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台灣中油煤油供應站地圖 ⛽</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="sidebar">
+        <div class="sidebar-header">
+            <h1><i class="fa-solid fa-fire-flame-curved"></i> 中油煤油地圖</h1>
+            <p>全台煤油供應站一覽</p>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="搜尋地點或站名...">
+            </div>
+            <div class="filter-box">
+                <button class="filter-btn active" data-type="all">全部</button>
+                <button class="filter-btn" data-type="bulk">散裝供應</button>
+                <button class="filter-btn" data-type="pack">聽裝重點</button>
+            </div>
+        </div>
+        <div id="stationList" class="station-list">
+            <!-- JavaScript will populate this -->
+            <div class="loading">載入資料中...</div>
+        </div>
+        <div class="sidebar-footer">
+            <p>資料來源：台灣中油全球資訊網</p>
+            <p>更新日期：2026/02/07</p>
+        </div>
+    </div>
+    
+    <div id="map"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Marker Cluster -->
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+    
+    <!-- App Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
